@@ -43,6 +43,7 @@ public sealed class JsonDataStore
             return empty;
         }
 
+        // Keep older or manually edited data files usable when collection fields are missing.
         result.Cards ??= new List<Card>();
         result.Transactions ??= new List<Transaction>();
         result.DailyLimits ??= new List<DailyLimit>();

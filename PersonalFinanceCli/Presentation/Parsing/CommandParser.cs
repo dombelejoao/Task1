@@ -198,6 +198,7 @@ public sealed class CommandParser
             return numericId;
         }
 
+        // Accept card ids encoded in deterministic GUID form by reading the numeric suffix.
         if (Regex.IsMatch(raw, "^[0-9a-fA-F-]{36}$") && Guid.TryParse(raw, out var parsedGuid))
         {
             var tail = parsedGuid.ToString("N")[20..];

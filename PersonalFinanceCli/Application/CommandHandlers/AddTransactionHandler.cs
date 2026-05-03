@@ -77,6 +77,7 @@ public sealed class AddTransactionHandler
 
         if (type == TransactionType.Expense)
         {
+            // Expenses preserve the stored default-card id for compatibility with existing data files.
             var defaultByStore = _cardRepository.GetDefaultByDataStore();
             if (defaultByStore != null)
             {
@@ -92,6 +93,7 @@ public sealed class AddTransactionHandler
             throw new InvalidOperationException("No cards available.");
         }
 
+        // Income uses the current default flag so transfers follow the active card selection.
         var defaultByFlag = _cardRepository.GetDefault();
         if (defaultByFlag != null)
         {
