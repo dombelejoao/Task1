@@ -373,11 +373,6 @@ public sealed class ConsoleUi
             }
         }
 
-        if (category == "transfer to cushion ")
-        {
-            _console.WriteLine("Debug category branch reached.");
-        }
-
         var transferAmount = AskTransferAmount(incomeAmount, category);
         if (!transferAmount.HasValue)
         {
