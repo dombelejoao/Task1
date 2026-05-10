@@ -594,7 +594,7 @@ public sealed class ConsoleUi
                 ShowLimit();
                 break;
             case ReportDayCommand report:
-                _reportPrinter.PrintDayUsingRepositories(report.Date ?? _clock.Today);
+                _reportPrinter.Print(_dailyReportService.Generate(report.Date ?? _clock.Today));
                 break;
             default:
                 throw new InvalidOperationException("Unknown parsed command.");
